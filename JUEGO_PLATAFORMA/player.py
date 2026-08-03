@@ -1,15 +1,29 @@
-class jugador:
-    def __init__(self, posicion_x, posicion_y, altura, ancho, velocidad_x, velocidad_y, vida, suelo):
-        self.posicion_x
-        self.posicion_y
+import pygame
+class Player:
+    def __init__(self, posicion_x, posicion_y, ancho, alto, color):
+        self.posicion_x = posicion_x
+        self.posicion_y = posicion_y
+        self.ancho = ancho
+        self.alto = alto
+        self.color = color
+        self.velocidad_x = 5
+        self.velocidad_y = 0
+        self.vida = 100
+        self.suelo = False
 
-        altura = 50
-        ancho = 50
+    def dibujar(self, pantalla):
+        pygame.draw.rect(pantalla, self.color, (self.posicion_x, self.posicion_y, self.ancho, self.alto))
 
-        velocidad_x = 0
-        velocidad_y = 0
+    def mover(self, dx= 0, dy= 0):
+        self.posicion_x += dx
+        self.posicion_y += dy
 
-        vida = 100
-        suelo = True
-
-        pass
+    def limitar_pantalla(self, ancho_pantalla, alto_pantalla):
+        if self.posicion_x < 0:
+            self.posicion_x = 0
+        elif self.posicion_x > ancho_pantalla - self.posicion_x:
+            self.posicion_x = ancho_pantalla - self.posicion_x
+        if self.posicion_y < 0:
+            self.posicion_y = 0
+        elif self.posicion_y > alto_pantalla -self.alto:
+            self.posicion_y = alto_pantalla - self.alto
